@@ -1,0 +1,38 @@
+:root {
+  font-family: "Rubik", Arial, sans-serif;
+  font-size: 16px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-purple-600: hsl(238, 40%, 52%);
+  --color-pink-400: hsl(358, 79%, 66%);
+  --color-purple-200: hsl(239, 57%, 85%);
+  --color-pink-200: hsl(357, 100%, 86%);
+  --color-grey-800: hsl(212, 24%, 26%);
+  --color-grey-500: hsl(211, 10%, 45%);
+  --color-grey-100: hsl(223, 19%, 93%);
+  --color-grey-50: hsl(228, 33%, 97%);
+  --color-white: hsl(0, 100%, 100%);
+
+  color: var(--color-grey-500);
+  background: var(--color-grey-50);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+p {
+  font-size: 16px;
+}
