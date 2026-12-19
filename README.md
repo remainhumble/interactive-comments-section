@@ -32,7 +32,7 @@ Users should be able to:
 
 ### Screenshot
 
-![](<./images/localhost_5173_(iPhone%20SE).png%3E>)
+![](./images/localhost_5173_(iPhone%20SE).png%3E)
 ![](./images/localhost_5173_.png)
 
 ### Links

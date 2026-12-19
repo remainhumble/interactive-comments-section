@@ -1,5 +1,12 @@
 import { useState } from "react";
 import data from "../data.json";
+import amyrobsonAvatar from "../images/avatars/image-amyrobson.webp";
+import juliusomoAvatar from "../images/avatars/image-juliusomo.webp";
+import maxblagunAvatar from "../images/avatars/image-maxblagun.webp";
+import ramsesmironAvatar from "../images/avatars/image-ramsesmiron.webp";
+import deleteIcon from "../images/icon-delete.svg";
+import editIcon from "../images/icon-edit.svg";
+import replyIcon from "../images/icon-reply.svg";
 import "./App.css";
 
 // Types that keep comment, reply, and user data consistent across the app.
@@ -27,6 +34,21 @@ type CommentData = {
 };
 
 const commentData: CommentData = data;
+
+const avatarAssets: Record<string, string> = {
+  amyrobson: amyrobsonAvatar,
+  juliusomo: juliusomoAvatar,
+  maxblagun: maxblagunAvatar,
+  ramsesmiron: ramsesmironAvatar,
+};
+
+const getAvatar = (username: string) => {
+  const avatar = avatarAssets[username];
+  if (!avatar) {
+    throw new Error(`No avatar asset configured for "${username}"`);
+  }
+  return avatar;
+};
 
 const capitalizeComment = (content: string) => {
   if (!content) return content;
@@ -125,7 +147,7 @@ function CommentCard({
           <header className="comment-header">
             <img
               className="avatar"
-              src={comment.user.image.webp}
+              src={getAvatar(comment.user.username)}
               alt={`${comment.user.username}'s avatar`}
             />
             <span
@@ -181,17 +203,17 @@ function CommentCard({
               className="delete-action"
               onClick={() => setIsDeleting(true)}
             >
-              <img src="/images/icon-delete.svg" alt="" />
+              <img src={deleteIcon} alt="" />
               <span>Delete</span>
             </button>
             <button className="reply-action" onClick={editComment}>
-              <img src="/images/icon-edit.svg" alt="" />
+              <img src={editIcon} alt="" />
               <span>Edit</span>
             </button>
           </div>
         ) : (
           <button className="reply-action" onClick={replyToComment}>
-            <img src="/images/icon-reply.svg" alt="" />
+            <img src={replyIcon} alt="" />
             <span>Reply</span>
           </button>
         )}
@@ -203,7 +225,7 @@ function CommentCard({
           <div className="current-user">
             <img
               className="avatar"
-              src={commentData.currentUser.image.webp}
+              src={getAvatar(commentData.currentUser.username)}
               alt={`${commentData.currentUser.username}'s avatar`}
             />
             <textarea
@@ -402,7 +424,7 @@ function App() {
         <div className="current-user">
           <img
             className="avatar"
-            src={commentData.currentUser.image.webp}
+            src={getAvatar(commentData.currentUser.username)}
             alt={`${commentData.currentUser.username}'s avatar`}
           />
 
